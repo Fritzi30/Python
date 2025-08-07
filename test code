@@ -1,0 +1,75 @@
+# Bakery Inventory System
+
+# Inventory dictionary to store ingredient data
+inventory = {}
+
+# Function to add a new ingredient
+def add_ingredient():
+    name = input("Enter ingredient name: ").strip().lower()
+    unit = input("Enter unit (e.g., grams or liters): ").strip().lower()
+    try:
+        quantity = float(input(f"Enter quantity in {unit} (e.g., 1000): "))
+        inventory[name] = {'quantity': quantity, 'unit': unit}
+        print(f"{name.capitalize()} added with {quantity} {unit}.")
+    except ValueError:
+        print("Invalid quantity! Please enter a number.")
+
+# Function to view all ingredients
+def view_ingredients():
+    if not inventory:
+        print("No ingredients in inventory yet.")
+    else:
+        print("\n--- Inventory List ---")
+        for item, data in inventory.items():
+            print(f"{item.capitalize()}: {data['quantity']} {data['unit']}")
+
+# Function to update existing ingredient quantity
+def update_ingredient():
+    name = input("Enter the name of the ingredient to update: ").strip().lower()
+    if name in inventory:
+        try:
+            new_quantity = float(input(f"Enter new quantity in {inventory[name]['unit']}: "))
+            inventory[name]['quantity'] = new_quantity
+            print(f"{name.capitalize()} updated to {new_quantity} {inventory[name]['unit']}.")
+        except ValueError:
+            print("Invalid quantity! Please enter a number.")
+    else:
+        print("Ingredient not found in inventory.")
+
+# Function to search for an ingredient
+def search_ingredient():
+    name = input("Enter ingredient name to search: ").strip().lower()
+    if name in inventory:
+        item = inventory[name]
+        print(f"{name.capitalize()}: {item['quantity']} {item['unit']}")
+    else:
+        print("Ingredient not found.")
+
+# Main menu loop
+def menu():
+    while True:
+        print("\n--- Bakery Inventory Menu ---")
+        print("1. Add new ingredient")
+        print("2. View all ingredients")
+        print("3. Update ingredient quantity")
+        print("4. Search ingredient")
+        print("5. Exit")
+
+        choice = input("Enter your choice (1-5): ").strip()
+
+        if choice == '1':
+            add_ingredient()
+        elif choice == '2':
+            view_ingredients()
+        elif choice == '3':
+            update_ingredient()
+        elif choice == '4':
+            search_ingredient()
+        elif choice == '5':
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please enter a number from 1 to 5.")
+
+# Run the menu
+menu()
